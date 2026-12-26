@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Cerveza</title>
+<meta name="description" content="Everything in the sea wants your beer. A silly tower defence on a black beach in Tenerife, free for Android.">
+<meta name="theme-color" content="#2a1c16">
+<meta property="og:title" content="Last Cerveza">
+<meta property="og:description" content="Everything in the sea wants your beer. Free for Android.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://berambolo.github.io/last-cerveza/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{color-scheme:dark;--sand:#1f1715;--wood:#3a2419;--paper:#f6e6c0;--ink:#2b1a12;--sun:#ffcf5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--paper);font:17px/1.5 "Open Sans","Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1{margin:0}h2{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;margin:0 0 4px}p{margin:0 0 12px}
+a{color:var(--sun)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.in{max-width:1120px;margin:auto;padding:clamp(44px,7vw,84px) max(18px,4vw)}
+
+.hero{position:relative;height:100svh;min-height:600px;max-height:980px;background:url(img/beach.jpg) 50% 50%/cover;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#1f171500,#1f1715d9 62%,#1f1715)}
+.hero h1{position:relative;z-index:2;width:min(76vw,46svh,470px);padding-top:max(14px,2svh)}
+.cast img{position:absolute;filter:drop-shadow(0 8px 5px #0008)}
+.cast .a{left:calc(50% - min(47vw,430px));bottom:33%;height:23%}
+.cast .b{left:calc(50% + min(15vw,190px));bottom:31%;height:24%}
+.cast .c{left:3vw;bottom:20%;height:28%}
+.cast .d{right:2vw;bottom:22%;height:32%}
+.get{position:relative;z-index:2;padding:0 18px 22px}
+.get p{margin:0 auto 6px;max-width:30em;font-weight:600;font-size:18px;text-shadow:0 2px 6px #000}
+.btn{display:inline-block;border:30px solid;border-width:26px 34px;border-image:url(img/red.png) 58 fill/42px/8px stretch;color:#fff;font-weight:800;font-size:clamp(23px,6vw,30px);line-height:1.1;text-decoration:none;text-shadow:0 2px 0 #5c1210,0 0 6px #5c1210;transition:transform .12s}
+.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.97)}
+.get small,.again small{display:block;font-size:15px;opacity:.9;margin-top:4px}
+
+.shots{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+.shots figure{margin:0}.shots figure:first-child{grid-column:1/-1}
+.shots img{width:100%;border-radius:10px;border:5px solid #7a4f2c}
+figcaption{padding-top:8px}
+
+.crew{background:var(--wood)}
+.crew ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:26px 22px;grid-template-columns:repeat(3,1fr)}
+.crew li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.crew li img{height:112px;width:96px;object-fit:contain}
+.crew p{margin:0}
+
+.how{background:var(--paper);color:var(--ink)}
+.how a{color:#9c2420}
+.how ol{margin:26px 0 30px;padding:0;list-style:none;counter-reset:n;display:grid;gap:26px;grid-template-columns:repeat(3,1fr)}
+.how li{counter-increment:n;border-top:4px solid #b5322c;padding-top:14px}
+.how li::before{content:counter(n);font-weight:800;font-size:44px;line-height:1;color:#b5322c;display:block;margin-bottom:6px}
+details{border-top:2px solid #cdb283;padding:0}details:last-of-type{border-bottom:2px solid #cdb283}
+summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px}details p{max-width:68ch;padding-bottom:6px}
+
+.again{background:linear-gradient(#1f171566,#1f1715b3),url(img/night.jpg) 50% 60%/cover;text-align:center;text-shadow:0 2px 8px #000}
+.again .in{padding-block:clamp(90px,14vw,170px)}
+footer{font-size:15px}footer .in{padding-block:34px}footer p{max-width:75ch}
+@media(max-width:1100px){.cast .c,.cast .d{display:none}}
+@media(max-width:820px){.crew ul{grid-template-columns:repeat(2,1fr)}.how ol{grid-template-columns:1fr;gap:20px}}
+@media(max-width:600px){.crew ul{grid-template-columns:1fr;gap:16px}.shots{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1><img src="img/logo.png" width="600" height="425" alt="Last Cerveza"></h1>
+  <div class="cast" aria-hidden="true">
+    <img class="a" src="img/local.png" alt=""><img class="b" src="img/crab_captain.png" alt="">
+    <img class="c" src="img/cactus.png" alt=""><img class="d" src="img/octopus.png" alt="">
+  </div>
+  <div class="get">
+    <p>Everything in the sea wants your beer. Stop it.</p>
+    <a class="btn" href="https://github.com/berambolo/last-cerveza/releases/latest/download/last_cerveza.apk">Download for Android</a>
+    <small>Free. Version <span>1.2</span>, 65 MB. <a href="#install">How to install it</a></small>
+  </div>
+</header>
+
+<main>
+<section><div class="in">
+  <h2>Five bottles, one beach, twenty waves</h2>
+  <p>A tower defence on the black sand of Tenerife. Put your crew in the way before the bar runs dry.</p>
+  <div class="shots">
+    <figure><img src="img/captain.jpg" width="1400" height="734" alt="Game screen: a crab captain rows in with a boatload of crabs while the beach crew throws fire"><figcaption>The crab captain brings a boatload of friends.</figcaption></figure>
+    <figure><img src="img/whale.jpg" width="1400" height="734" loading="lazy" alt="Game screen: a whale skeleton in a straw hat walks up the beach"><figcaption>The whale skeleton walked here from Los Silos.</figcaption></figure>
+    <figure><img src="img/volcano.jpg" width="1400" height="734" loading="lazy" alt="Game screen: the volcano erupts and burning rocks land on the beach"><figcaption>Then Teide wakes up.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="crew"><div class="in">
+  <h2>Your crew is not at its best</h2>
+  <p>Put three of a kind close together and they join into one big one.</p>
+  <ul>
+    <li><img src="img/cactus.png" loading="lazy" alt=""><div><h3>Cactus</h3><p>Pricks everything that comes close.</p></div></li>
+    <li><img src="img/local.png" loading="lazy" alt=""><div><h3>Local</h3><p>Lobs fire a long way. Can't hit anything close.</p></div></li>
+    <li><img src="img/goat.png" loading="lazy" alt=""><div><h3>Goat</h3><p>Butts them back. Into the sea is best.</p></div></li>
+    <li><img src="img/tourist.png" loading="lazy" alt=""><div><h3>Tourist</h3><p>Slows creatures down and hands out sunglasses.</p></div></li>
+    <li><img src="img/sailor.png" loading="lazy" alt=""><div><h3>Sailor</h3><p>Nets creatures, and anything that flies near him.</p></div></li>
+    <li><img src="img/surfer.png" loading="lazy" alt=""><div><h3>Surfer</h3><p>Goes in the sea and washes swimmers back.</p></div></li>
+  </ul>
+</div></section>
+
+<section class="how" id="install"><div class="in">
+  <h2>How to install it</h2>
+  <p>The game isn't in the Play Store, so your phone will ask if you're sure. Button names differ a little from phone to phone.</p>
+  <ol>
+    <li><h3>Download</h3><p>Open this page on your Android phone and tap <b>Download for Android</b>. If the browser warns about the file, choose <b>Download anyway</b>.</p></li>
+    <li><h3>Allow it</h3><p>Open the downloaded file. If your phone says it can't install unknown apps from your browser, tap <b>Settings</b>, switch on <b>Allow from this source</b> and go back.</p></li>
+    <li><h3>Install</h3><p>Tap <b>Install</b>. If Play Protect says it doesn't know the app, you can let it scan the app, or tap <b>More details</b> and then <b>Install anyway</b>.</p></li>
+  </ol>
+  <details><summary>A Samsung phone says “Unknown app blocked”</summary><p>That's Auto Blocker. Open Settings, then Security and privacy, then Auto Blocker, and switch it off. Switch it back on once the game is installed.</p></details>
+  <details><summary>It says “App not installed”</summary><p>If you have an early test version of the game, remove it first and try again. The game needs a 64-bit phone with Android 7 or newer.</p></details>
+  <details><summary>My phone wants me to wait 24 hours</summary><p>Google now has an extra check for apps from makers it hasn't verified. It started in Brazil, Indonesia, Singapore and Thailand and spreads to more countries in 2027. There you first switch on “Allow apps from unverified developers” in Developer options and wait a day.</p></details>
+  <details><summary>How do I get a new version?</summary><p>Come back here, download it again and install it over the old one. The number of the version you have is on the start screen, at the bottom left. Newest here: 1.2.</p></details>
+  <details><summary>Is there one for iPhone?</summary><p>No, only Android.</p></details>
+  <p style="margin-top:22px">When you're done, you can switch <b>Allow from this source</b> off again.</p>
+</div></section>
+
+<section class="again"><div class="in">
+  <h2>The bar is still open</h2>
+  <a class="btn" href="https://github.com/berambolo/last-cerveza/releases/latest/download/last_cerveza.apk">Download for Android</a>
+  <small>Version 1.2, 65 MB</small>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p>For grown-ups: cartoon beer, vaping and burning tequila. No crabs were harmed.</p>
+  <p>Music: “Mariachi Snooze”, “Peppy Pepe” and “Del Rio Bravo” by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), shortened, joined into a medley and sped up. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons: By Attribution 4.0</a>.</p>
+</div></footer>
+</body>
+</html>
